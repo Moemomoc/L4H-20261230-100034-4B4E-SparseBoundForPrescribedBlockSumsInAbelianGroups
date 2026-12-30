@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261230-100034-4B4E-SparseBoundForPrescribedBlockSumsInAbelianGroups",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "de47a3136dd43ac705b853b6e8533a31501919a4889dfa777cd5b70591a7c553",
+      "source": {
+        "revision": "5e780a33c5c25bf2d09c06a35af849533cf4b66e",
+        "path": "README.md",
+        "sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54",
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (1)",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Then for all targets $u_i\\in G$, $$\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$",
+          "title": "A uniform upper bound for prescribed block sums in a random ordering of a finite abelian group",
+          "value": "This bound controls every joint event on block sums with no cancellation, and it is the estimate used for time tuples with a short gap in the proof of the main theorem."
+        },
+        "zh": {
+          "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列。把位置 $1,\\dots,n$ 分成 $r+1$ 个非空块 $B_0,\\dots,B_r$，大小为 $b_0,\\dots,b_r$，记 $U_i=\\sum_{j\\in B_i}x_j$，并取 $R$ 为最大的一块。则对任意目标 $u_i\\in G$，$$\\mathbb{P}\\left(U_i=u_i\\text{ 对所有 }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$",
+          "title": "有限阿贝尔群随机排列中指定分块和的一致上界",
+          "value": "这一上界不依赖任何抵消就能控制分块和的联合事件，主定理证明中处理含短间隔的时刻组时用的正是它。"
+        }
+      }
+    }
+  }
 }
