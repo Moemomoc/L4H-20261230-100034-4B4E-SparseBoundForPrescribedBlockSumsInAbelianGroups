@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At rank zero there is one block and the event is empty of constraints. Both right sides are one. In nonzero rank, forcing a used element makes the conditional probability zero.",
+      "clause": "blocks",
+      "conclusion": "Any finite partition into the allowed number of indexed blocks can be expressed by such a map.",
+      "definitions": "The filtered fiber cardinality is the particular block's size. Its positivity gives a specified nonempty block.",
+      "dependencies": "Independently exposing one free position per nonreservoir block gives an upper bound using the number of available elements. Averaging block sizes gives the second bound.",
+      "hypotheses": "Every block is nonempty and the chosen reservoir has size at least every block. The uniform finite sample consists of permutations of all elements.",
+      "nonvacuity": "When the order is at least the number of blocks, such partitions exist. Two blocks of equal length are permitted and either may be the reservoir.",
+      "quantifiers": "The map from positions to block labels assigns each position once, with a positive fiber for every label.",
+      "scope_and_credit": "Both bounds appear in Kong's Lemma 1 equation one. The reservoir's use in the conditional exposure supplies the stated estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero there is one block and the event is empty of constraints. Both right sides are one. In nonzero rank, forcing a used element makes the conditional probability zero.",
+      "clause": "sums",
+      "conclusion": "The filtered equation is exactly the unweighted group sum over the specified block.",
+      "definitions": "The summand is the group element at that position if its label matches, and the group identity otherwise.",
+      "dependencies": "Independently exposing one free position per nonreservoir block gives an upper bound using the number of available elements. Averaging block sizes gives the second bound.",
+      "hypotheses": "Every block is nonempty and the chosen reservoir has size at least every block. The uniform finite sample consists of permutations of all elements.",
+      "nonvacuity": "When the order is at least the number of blocks, such partitions exist. Two blocks of equal length are permitted and either may be the reservoir.",
+      "quantifiers": "For any chosen ordering and each block the sum runs through the full position type, keeping just that block's entries.",
+      "scope_and_credit": "Both bounds appear in Kong's Lemma 1 equation one. The reservoir's use in the conditional exposure supplies the stated estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero there is one block and the event is empty of constraints. Both right sides are one. In nonzero rank, forcing a used element makes the conditional probability zero.",
+      "clause": "reservoir",
+      "conclusion": "The condition supplies the average-size lower bound and enough unexposed positions for the conditional bound.",
+      "definitions": "Ties are permitted among maximizing fibers, so a chronologically final block is not required.",
+      "dependencies": "Independently exposing one free position per nonreservoir block gives an upper bound using the number of available elements. Averaging block sizes gives the second bound.",
+      "hypotheses": "Every block is nonempty and the chosen reservoir has size at least every block. The uniform finite sample consists of permutations of all elements.",
+      "nonvacuity": "When the order is at least the number of blocks, such partitions exist. Two blocks of equal length are permitted and either may be the reservoir.",
+      "quantifiers": "A candidate reservoir is quantified before the condition that its block size dominates all labels.",
+      "scope_and_credit": "Both bounds appear in Kong's Lemma 1 equation one. The reservoir's use in the conditional exposure supplies the stated estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero there is one block and the event is empty of constraints. Both right sides are one. In nonzero rank, forcing a used element makes the conditional probability zero.",
+      "clause": "event",
+      "conclusion": "An incompatible omitted target value has no effect on the event with that equation removed.",
+      "definitions": "The event probability divides the cardinality of the filtered permutation set by the factorial sample size.",
+      "dependencies": "Independently exposing one free position per nonreservoir block gives an upper bound using the number of available elements. Averaging block sizes gives the second bound.",
+      "hypotheses": "Every block is nonempty and the chosen reservoir has size at least every block. The uniform finite sample consists of permutations of all elements.",
+      "nonvacuity": "When the order is at least the number of blocks, such partitions exist. Two blocks of equal length are permitted and either may be the reservoir.",
+      "quantifiers": "The target values are universally quantified, with one equation for each block other than the chosen reservoir.",
+      "scope_and_credit": "Both bounds appear in Kong's Lemma 1 equation one. The reservoir's use in the conditional exposure supplies the stated estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero there is one block and the event is empty of constraints. Both right sides are one. In nonzero rank, forcing a used element makes the conditional probability zero.",
+      "clause": "first",
+      "conclusion": "Multiplying the conditional reciprocal bounds gives the reciprocal of the reservoir size plus one to the rank.",
+      "definitions": "The unexposed reservoir contributes its full cardinality, with at least the current free position still available.",
+      "dependencies": "Independently exposing one free position per nonreservoir block gives an upper bound using the number of available elements. Averaging block sizes gives the second bound.",
+      "hypotheses": "Every block is nonempty and the chosen reservoir has size at least every block. The uniform finite sample consists of permutations of all elements.",
+      "nonvacuity": "When the order is at least the number of blocks, such partitions exist. Two blocks of equal length are permitted and either may be the reservoir.",
+      "quantifiers": "At each of the rank many free trials one bound applies uniformly given success in all previous trials.",
+      "scope_and_credit": "Both bounds appear in Kong's Lemma 1 equation one. The reservoir's use in the conditional exposure supplies the stated estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank zero there is one block and the event is empty of constraints. Both right sides are one. In nonzero rank, forcing a used element makes the conditional probability zero.",
+      "clause": "second",
+      "conclusion": "Replacing the reciprocal of the maximal size plus one by the weaker ratio and taking the rank power gives the second inequality.",
+      "definitions": "The total of all fiber sizes is the order, so the maximal one is at least the order divided by the number of labels.",
+      "dependencies": "Independently exposing one free position per nonreservoir block gives an upper bound using the number of available elements. Averaging block sizes gives the second bound.",
+      "hypotheses": "Every block is nonempty and the chosen reservoir has size at least every block. The uniform finite sample consists of permutations of all elements.",
+      "nonvacuity": "When the order is at least the number of blocks, such partitions exist. Two blocks of equal length are permitted and either may be the reservoir.",
+      "quantifiers": "The positive group order and arbitrary nonnegative rank fix the range of the comparison of powers.",
+      "scope_and_credit": "Both bounds appear in Kong's Lemma 1 equation one. The reservoir's use in the conditional exposure supplies the stated estimate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82852b36006d36489af9d78cbd58b8d41dc7eba16b62c031ceb7f51943272a42",
+  "repository": "lean4human/L4H-20261230-100034-4B4E-SparseBoundForPrescribedBlockSumsInAbelianGroups",
+  "reviewer_operation": "site-review-zuoJsQWPR4EfS7EPm7KmcKSD7C9zTw2U1cRoAuUM5hc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section two fixes the partition, block sizes, reservoir and prescribed sums, and the first display states both upper bounds. The target binds the full event, including arbitrary prescribed targets and all partitions under the same positive-block and largest-block conditions.",
+  "source_digest": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54",
+  "target_id": "proposition"
+}

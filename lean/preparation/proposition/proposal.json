@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Partition the $n$ positions into $r + 1$ specified nonempty blocks $B_0, \\dots, B_r$, with sizes $b_0, \\dots, b_r$",
+      "id": "blocks",
+      "lean_fragment": "(∀ i, 0 < levBlockSize B i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$U_i = \\sum_{j \\in B_i} x_j$",
+      "id": "sums",
+      "lean_fragment": "(∑ j : Fin (Fintype.card G), if B j = i then σ j else 0) = u i).card : ℝ) /",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a largest block $R$",
+      "id": "reservoir",
+      "lean_fragment": "(∀ i, levBlockSize B i ≤ levBlockSize B R) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathbb{P}(U_i = u_i : i \\ne R)",
+      "id": "event",
+      "lean_fragment": "∀ i : Fin (r + 1), i ≠ R →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le (b_R + 1)^{-r}",
+      "id": "first",
+      "lean_fragment": "levBlockProb G B R u ≤ 1 / ((levBlockSize B R : ℝ) + 1) ^ r ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\le ((r + 1)/n)^r",
+      "id": "second",
+      "lean_fragment": "(((r : ℝ) + 1) / (Fintype.card G : ℝ)) ^ r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-5e780a33c5c25bf2d09c06a35af849533cf4b66e",
+  "reading": {
+    "en": {
+      "contribution": "This bound controls every joint event on block sums with no cancellation, and it is the estimate used for time tuples with a short gap in the proof of the main theorem.",
+      "credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+      "motivation": "If a shuffled group is cut into blocks, how likely is it that every block outside the largest one has a prescribed sum?",
+      "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Then for all targets $u_i\\in G$, $$\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$",
+      "title": "A uniform upper bound for prescribed block sums in a random ordering of a finite abelian group"
+    },
+    "zh": {
+      "contribution": "这一上界不依赖任何抵消就能控制分块和的联合事件，主定理证明中处理含短间隔的时刻组时用的正是它。",
+      "credit": "这一结果由 Weiming Kong 在所引预印本中给出并证明。预印本声明论证借助 AI 研究代理完成，尚未经同行评议。",
+      "motivation": "把随机排列的群元素切成若干块，除最大一块外各块的和都取到指定值的概率有多大？",
+      "statement": "设 $G$ 是 $n$ 阶有限阿贝尔群，$x_1,\\dots,x_n$ 是其全体元素的均匀随机排列。把位置 $1,\\dots,n$ 分成 $r+1$ 个非空块 $B_0,\\dots,B_r$，大小为 $b_0,\\dots,b_r$，记 $U_i=\\sum_{j\\in B_i}x_j$，并取 $R$ 为最大的一块。则对任意目标 $u_i\\in G$，$$\\mathbb{P}\\left(U_i=u_i\\text{ 对所有 }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$",
+      "title": "有限阿贝尔群随机排列中指定分块和的一致上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-100034-4B4E-SparseBoundForPrescribedBlockSumsInAbelianGroups",
+  "review_scope": {
+    "boundary_cases": "With a single block the event is certain and both bounds equal one. When every block has one element the largest block has size one and the first bound is one half to the power of the number of other blocks. Targets that cannot occur give probability zero.",
+    "correspondence": {
+      "conclusion": "The probability that every block other than the reservoir has its prescribed sum is at most the reciprocal of the reservoir size plus one raised to the number of other blocks, and this is at most the number of blocks divided by the order raised to the same power.",
+      "correspondence": "Probability is the number of bijections satisfying all the block equations outside the reservoir divided by the factorial of the order. The block sum adds the entries at the positions labelled by that block. The two printed inequalities are stated as a conjunction.",
+      "definitions": "A partition of positions into blocks is given as a function assigning to each position its block label. Nonempty blocks correspond to every label having positive fibre size. The reservoir is any label of largest fibre size.",
+      "hypotheses": "The blocks are nonempty and cover every position once. They need not be intervals. Targets are arbitrary. A single block is allowed.",
+      "reviewer": "site-review-zuoJsQWPR4EfS7EPm7KmcKSD7C9zTw2U1cRoAuUM5hc",
+      "scope": "Only inequality (1) of Lemma 1. Inequality (2) is a separate point.",
+      "source_statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Then for all targets $u_i\\in G$, $$\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$"
+    },
+    "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, filters on finite sets and real powers.",
+    "domains": "Finite additive commutative groups in the lowest universe, block labels in a finite index type with one more element than the natural number of free blocks, group valued targets and real probabilities.",
+    "nonvacuity": "For the cyclic group of order four with two blocks of two positions each, the hypotheses hold and the probability of a prescribed sum on the first block is at most one third.",
+    "preparer": "site-publication-5e780a33c5c25bf2d09c06a35af849533cf4b66e",
+    "reviewer": "site-review-zuoJsQWPR4EfS7EPm7KmcKSD7C9zTw2U1cRoAuUM5hc",
+    "source_sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54",
+    "target_digest": "de47a3136dd43ac705b853b6e8533a31501919a4889dfa777cd5b70591a7c553"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Weiming Kong"
+    ],
+    "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (1)",
+    "path": "README.md",
+    "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+    "revision": "5e780a33c5c25bf2d09c06a35af849533cf4b66e",
+    "sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54"
+  },
+  "source_digest": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54",
+  "sources": {
+    "README.md": {
+      "sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef levBlockSize {n r : ℕ} (B : Fin n → Fin (r + 1)) (i : Fin (r + 1)) : ℕ :=\n  (Finset.univ.filter fun j => B j = i).card\n\nnoncomputable def levBlockProb (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] {r : ℕ}\n    (B : Fin (Fintype.card G) → Fin (r + 1)) (R : Fin (r + 1)) (u : Fin (r + 1) → G) : ℝ :=\n  (((Finset.univ : Finset (Fin (Fintype.card G) ≃ G)).filter fun σ =>\n      ∀ i : Fin (r + 1), i ≠ R →\n        (∑ j : Fin (Fintype.card G), if B j = i then σ j else 0) = u i).card : ℝ) /\n    (Nat.factorial (Fintype.card G) : ℝ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G] (r : ℕ)\n    (B : Fin (Fintype.card G) → Fin (r + 1)) (R : Fin (r + 1)) (u : Fin (r + 1) → G),\n    (∀ i, 0 < levBlockSize B i) →\n    (∀ i, levBlockSize B i ≤ levBlockSize B R) →\n    levBlockProb G B R u ≤ 1 / ((levBlockSize B R : ℝ) + 1) ^ r ∧\n    1 / ((levBlockSize B R : ℝ) + 1) ^ r ≤\n      (((r : ℝ) + 1) / (Fintype.card G : ℝ)) ^ r\n",
+    "state": "preparing",
+    "target_digest": "de47a3136dd43ac705b853b6e8533a31501919a4889dfa777cd5b70591a7c553"
+  },
+  "target_id": "proposition"
+}
