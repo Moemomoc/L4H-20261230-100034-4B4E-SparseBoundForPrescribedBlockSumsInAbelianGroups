@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "de47a3136dd43ac705b853b6e8533a31501919a4889dfa777cd5b70591a7c553",
-      "source": {
-        "revision": "5e780a33c5c25bf2d09c06a35af849533cf4b66e",
-        "path": "README.md",
-        "sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54",
-        "authors": [
-          "Weiming Kong"
-        ],
-        "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (1)",
-        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Then for all targets $u_i\\in G$, $$\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$",
@@ -35,7 +23,43 @@
           "title": "有限阿贝尔群随机排列中指定分块和的一致上界",
           "value": "这一上界不依赖任何抵消就能控制分块和的联合事件，主定理证明中处理含短间隔的时刻组时用的正是它。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "With a single block the event is certain and both bounds equal one. When every block has one element the largest block has size one and the first bound is one half to the power of the number of other blocks. Targets that cannot occur give probability zero.",
+        "correspondence": {
+          "conclusion": "The probability that every block other than the reservoir has its prescribed sum is at most the reciprocal of the reservoir size plus one raised to the number of other blocks, and this is at most the number of blocks divided by the order raised to the same power.",
+          "correspondence": "Probability is the number of bijections satisfying all the block equations outside the reservoir divided by the factorial of the order. The block sum adds the entries at the positions labelled by that block. The two printed inequalities are stated as a conjunction.",
+          "definitions": "A partition of positions into blocks is given as a function assigning to each position its block label. Nonempty blocks correspond to every label having positive fibre size. The reservoir is any label of largest fibre size.",
+          "hypotheses": "The blocks are nonempty and cover every position once. They need not be intervals. Targets are arbitrary. A single block is allowed.",
+          "reviewer": "site-review-zuoJsQWPR4EfS7EPm7KmcKSD7C9zTw2U1cRoAuUM5hc",
+          "scope": "Only inequality (1) of Lemma 1. Inequality (2) is a separate point.",
+          "source_statement": "Let $G$ be a finite abelian group of order $n$ and let $x_1,\\dots,x_n$ be a uniformly random ordering of its elements. Split the positions $1,\\dots,n$ into $r+1$ nonempty blocks $B_0,\\dots,B_r$ of sizes $b_0,\\dots,b_r$, put $U_i=\\sum_{j\\in B_i}x_j$ and let $R$ be a block of largest size. Then for all targets $u_i\\in G$, $$\\mathbb{P}\\left(U_i=u_i\\text{ for all }i\\ne R\\right)\\le (b_R+1)^{-r}\\le\\left(\\frac{r+1}{n}\\right)^{r}.$$"
+        },
+        "dependencies": "Mathlib finite types, additive commutative groups, equivalences as bijections, finite sums, filters on finite sets and real powers.",
+        "domains": "Finite additive commutative groups in the lowest universe, block labels in a finite index type with one more element than the natural number of free blocks, group valued targets and real probabilities.",
+        "evidence": {
+          "audit_sha256": "d9c898805222e7feddf7a620974e6f560ba6703aa8a97afa311e1e7c130e9fb0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82852b36006d36489af9d78cbd58b8d41dc7eba16b62c031ceb7f51943272a42"
+        },
+        "nonvacuity": "For the cyclic group of order four with two blocks of two positions each, the hypotheses hold and the probability of a prescribed sum on the first block is at most one third.",
+        "preparer": "site-publication-5e780a33c5c25bf2d09c06a35af849533cf4b66e",
+        "reviewer": "site-review-zuoJsQWPR4EfS7EPm7KmcKSD7C9zTw2U1cRoAuUM5hc",
+        "source_sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54",
+        "target_digest": "de47a3136dd43ac705b853b6e8533a31501919a4889dfa777cd5b70591a7c553"
+      },
+      "source": {
+        "authors": [
+          "Weiming Kong"
+        ],
+        "locator": "Section 2 Joint block-sum estimates, page 2, Lemma 1, inequality (1)",
+        "path": "README.md",
+        "prior_credit": "Weiming Kong states and proves this result in the cited preprint. The preprint discloses that the argument was developed with AI research agents and has not been peer reviewed.",
+        "revision": "5e780a33c5c25bf2d09c06a35af849533cf4b66e",
+        "sha256": "459d4312991df2af9ec9a17c502b98cc89fa59cc32c709c12fbf11f214658d54"
+      },
+      "state": "ready",
+      "target_digest": "de47a3136dd43ac705b853b6e8533a31501919a4889dfa777cd5b70591a7c553"
     }
   }
 }
